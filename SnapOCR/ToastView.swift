@@ -123,5 +123,6 @@ struct VisualEffectView: NSViewRepresentable {
         view.state = .active
         return view
     }
+
     func updateNSView(_ nsView: NSVisualEffectView, context: Context) {}
 }

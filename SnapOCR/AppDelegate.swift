@@ -8,6 +8,8 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     var settingsWindow: NSWindow?
 
     func applicationDidFinishLaunching(_ aNotification: Notification) {
+        OCRManager.runHelperIfNeeded()
+
         UserDefaults.standard.register(defaults: [
             "keepLineBreaks": true,
             "ocrLanguage": OCRManager.getDefaultLanguage(),
@@ -28,6 +30,9 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         KeyboardShortcuts.onKeyUp(for: .ocrShortcut) {
             OCRManager.shared.takeScreenshotAndProcess()
         }
+        
+        // macOS 27 上每 30 分钟静默识别本地图片
+        OCRKeepAlive.shared.start()
     }
 
     // 构建状态栏图标点击后弹出的菜单
